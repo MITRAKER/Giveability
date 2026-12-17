@@ -1,0 +1,11 @@
+{
+  "name": "giveability",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "node scripts/test.mjs",
+    "start": "node scripts/preview.mjs"
+  }
+}
