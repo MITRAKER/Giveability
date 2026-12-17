@@ -1,0 +1,134 @@
+/* Tactile surfaces on the board, impact view and dialogs. All padding and
+   positioning of decorative layers is independent of the page controls. */
+#main>.workspace{--edge:#dfc5a8}
+#main>.workspace :is(.intro,.card,.tile){position:relative;isolation:isolate}
+#main>.workspace :is(.intro,.card,.tile):before,
+#main>.workspace :is(.card,.tile):after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;border-radius:inherit;transform:rotate(var(--skew,0deg))
+}
+#main>.workspace .intro{
+ --edge:#e6b393;--skew:-.37deg;
+ border-radius:50px 39px 56px 36px/42px 54px 35px 47px
+}
+#main>.workspace .intro:before{
+ inset:-23px -2.75% -14px;
+ background:linear-gradient(119deg,#ffe9cde8,#ffdfc1e7 60%,#ffd6b4e3),var(--dust) center/320px;
+ box-shadow:var(--clay-shadow)
+}
+#main>.workspace .intro:after{
+ content:"";width:24%;height:100%;position:absolute;top:0;right:0;pointer-events:none;
+ background:var(--star-clay) 17% 28%/22% auto no-repeat,var(--flower-clay) 84% 64%/30% auto no-repeat,var(--heart-clay) 47% 85%/15% auto no-repeat;
+ filter:var(--bauble);transform:rotate(4deg)
+}
+#main>.workspace:has(.network) .intro:after{
+ background-image:var(--heart-clay),var(--leaf-clay),var(--star-clay)
+}
+#main>.workspace .intro p{max-width:72%;letter-spacing:-.013em}
+#main>.workspace .intro h1{color:#29243f}
+#main>.workspace .intro .caps{color:#744881}
+#main>.workspace :is(.card,.tile){
+ --mat:var(--cream);--edge:#e0cab5;--skew:-.5deg;
+ border:1px solid transparent;background:none;box-shadow:none;border-radius:var(--wobbly)
+}
+#main>.workspace :is(.card,.tile):before{background:var(--mat);box-shadow:var(--clay-shadow)}
+#main>.workspace :is(.card,.tile):after{
+ background:var(--dust) 0 0/320px;mix-blend-mode:multiply;opacity:.091
+}
+#main>.workspace :is(.card,.tile) :is(h3,strong){text-shadow:0 1px 1px #fff8}
+#main>.workspace .tile{
+ --tone:#f7eadf;--rim:#d6b9a1;--edge:var(--rim);
+ --mat:radial-gradient(ellipse at 17% 12%,#fffdfa85,transparent 66%),linear-gradient(142deg,color-mix(in srgb,var(--tone) 73%,#fffdfa),var(--tone));
+ border-radius:36px 29px 38px 32px/29px 39px 31px 36px
+}
+#main>.workspace .tile:nth-child(3n+2){--skew:.85deg;border-radius:30px 39px 32px 37px/40px 31px 38px 29px}
+#main>.workspace .tile:nth-child(3n){--skew:-.83deg;border-radius:38px 34px 29px 42px/30px 38px 42px 33px}
+#main>.workspace .tile:nth-child(4n){--skew:.48deg}
+#main>.workspace .tile:has(.b0),.dialogBody:has(>.portrait .b0){--tone:#d2e8ff;--rim:#9ebfde}
+#main>.workspace .tile:has(.b1),.dialogBody:has(>.portrait .b1){--tone:#e6dafa;--rim:#c4ade3}
+#main>.workspace .tile:has(.b2),.dialogBody:has(>.portrait .b2){--tone:#ffebaf;--rim:#e4c478}
+#main>.workspace .tile:has(.b3),.dialogBody:has(>.portrait .b3){--tone:#ffd8cd;--rim:#e5b0a1}
+#main>.workspace .tile:has(.b4),.dialogBody:has(>.portrait .b4){--tone:#c2efdb;--rim:#9dcbb4}
+#main>.workspace .tile .portrait,.dialogBody>.portrait,.dialogBody .mini .portrait{
+ border-radius:50% 46% 53% 48%/46% 54% 47% 54%;box-shadow:inset 1px 2px 5px #52372224,inset -1px -2px 2px #fff8,0 2px 2px #fff8;
+ background-color:#fff9ed!important;transform:rotate(-5deg)
+}
+#main>.workspace .tile:nth-child(even) .portrait{transform:rotate(6deg)}
+#main>.workspace .tile>span:not(.between),#main>.workspace .tile small{color:#50465a}
+#main>.workspace .tile small{border-top-color:#644a532e}
+#main>.workspace .tile:hover{color:#543498}
+#main>.workspace .tile:hover:before{box-shadow:var(--clay-shadow),4px 13px 19px -4px #56302628}
+.pill{
+ border-radius:var(--stamp);box-shadow:var(--little-rim);color:#342642;
+ background-image:linear-gradient(140deg,#fffc,#fff6)!important
+}
+#main>.workspace .tile .pill{background-color:#fff6eac4!important;transform:rotate(1deg)}
+#main>.workspace .tile:nth-child(even) .pill{transform:rotate(-1.4deg)}
+#main>.workspace .switch{background:#eddecf;border-radius:var(--stamp);box-shadow:var(--pressed)}
+#main>.workspace .tab[aria-pressed=true]{border-radius:var(--stamp);background:var(--cream);box-shadow:var(--little-rim)}
+#main>.workspace .chip{border-color:transparent;border-radius:var(--stamp);background:var(--cream);box-shadow:var(--little-rim)}
+#main>.workspace .chip[aria-pressed=true]{background:linear-gradient(142deg,#4a4265,#2d2848);box-shadow:inset 1px 2px 3px #fff3,0 3px 1px #201937,1px 4px 6px #33204533;color:white}
+#main>.workspace .chip:not([aria-pressed=true]):hover{color:#5233a1;background:#eee3ff}
+#main>.workspace .search{
+ background:linear-gradient(125deg,#f9eee2,#fffaf2);border:1px solid #dcc9b5;
+ border-radius:24px 29px 27px 25px/28px 25px 24px 27px;box-shadow:var(--pressed)
+}
+#main>.workspace .search:focus-within{outline:3px solid #8864d7;outline-offset:2px}
+#main>.workspace .search input:focus-visible{outline:0}
+#main>.workspace .network{--mat:linear-gradient(143deg,#fffdf7,#ffeedb);--edge:#e6c2a3}
+#main>.workspace .stack>.card{--skew:.62deg;--mat:linear-gradient(125deg,#fffdf7,#fff7e9)}
+#main>.workspace .stack>.lilac{--mat:linear-gradient(130deg,#ece4ff,#dfcff9);--edge:#bea4e2;--skew:-.7deg}
+#main>.workspace .stack>.lilac:before{
+ background:var(--flower-clay) right 6% bottom 13%/clamp(42px,4.7vw,59px) auto no-repeat,var(--mat)
+}
+.network .ring{border-radius:51% 46% 52% 48%;background:radial-gradient(ellipse,#fffdf8,#ffe8cc54 61%,#f8dfc3 100%);box-shadow:inset 3px 6px 13px #592b1816,0 2px 3px #fff9}
+.network .ring button{border-radius:51% 48% 46% 53%/44% 54% 47% 53%;box-shadow:var(--milk-shadow)}
+.network .ring button:hover,.network .ring button[aria-pressed=true]{box-shadow:0 0 0 4px #8865d3,0 5px 2px #6946b7,4px 10px 14px #63322430}
+.network .ring .portrait{border-radius:inherit}
+.network .ring .heart{filter:var(--bauble)}
+.network .ring svg{filter:drop-shadow(1px 2px 1px #78413927)}
+.metric[aria-pressed=true],.metric:hover{background:#ece0fe;border-radius:20px 17px 22px 16px;box-shadow:var(--little-rim);color:#46355e}
+.progress{background:#f6ebdf;box-shadow:var(--pressed)}
+.progress b{box-shadow:inset 1px 2px 2px #fff7,inset -1px -2px 3px #4b225e32}
+.dash-clay .inset{border-radius:24px 21px 27px 20px;box-shadow:var(--little-rim);background:#fbf7ff}
+.dash-clay .task,.dash-clay .connection{border-color:#6c547328}
+
+/* Faces and dialog content stay upright while the surround is hand shaped. */
+#modal{
+ --tone:#ffe0c1;--rim:#e7c0a5;
+ border-radius:43px 34px 45px 36px/36px 46px 34px 42px;
+ box-shadow:0 5px 1px #e4c4a6,0 10px 11px #36181c35,0 28px 90px #321a334f;
+ scrollbar-width:thin;scrollbar-color:#bc9c8c transparent
+}
+#modal::backdrop{background:#241a355c;backdrop-filter:blur(7px)}
+.dialogBody{
+ isolation:isolate;background:radial-gradient(ellipse 95% 190px at 6% 1%,var(--tone),transparent),linear-gradient(145deg,#fffdf5,#fff5e7);
+ box-shadow:inset 3px 4px 6px #fff9,inset -3px -5px 10px #7643210f;border-radius:inherit
+}
+.dialogBody:before{opacity:.08}
+.dialogBody>.portrait{box-shadow:var(--clay-shadow);--edge:var(--rim)}
+.dialogBody .x{color:#433455;z-index:1}
+.dialogBody input:not([type=checkbox]),.dialogBody textarea,.dialogBody select{
+ background-color:#fffdf8;border-color:#deccb9;box-shadow:inset 2px 3px 6px #77462315,inset 0 1px 3px #582d1612,0 2px 1px #fff;
+ border-radius:17px 15px 19px 14px/15px 19px 14px 18px
+}
+.dialogBody .mini{border-color:#dcc7b2}
+.dialogBody .mini:hover{color:#5b369b}
+.dialogBody .menu>a{background:var(--cream);border-radius:var(--stamp);box-shadow:var(--little-rim);padding:11px 18px;font-weight:700}
+#toast{background:linear-gradient(144deg,#4b4364,#312b49);border-radius:var(--stamp);box-shadow:inset 2px 3px 4px #ffffff26,0 4px 1px #211c35,2px 8px 12px #31244045}
+@media(max-width:1050px){
+ #main>.workspace .intro:after{width:19%}
+ #main>.workspace .intro p{max-width:78%}
+}
+@media(max-width:780px){
+ #main>.workspace .intro{border-radius:33px 27px 35px 25px/28px 33px 24px 32px}
+ #main>.workspace .intro:before{inset:-15px -2.4% -12px}
+ #main>.workspace .intro:after{display:none}
+ #main>.workspace .intro p{max-width:100%;font-size:1rem}
+ #main>.workspace :is(.card,.tile){border-radius:30px 26px 34px 25px/29px 34px 25px 33px}
+ #main>.workspace .stack>.lilac:before{background:var(--mat)}
+ #modal{border-radius:30px 25px 32px 27px/27px 33px 26px 34px}
+ .dialogBody h2{margin-right:41px}
+}
+@media(forced-colors:active){
+ #main>.workspace :is(.card,.tile,.chip,.tab,.search),.dash-clay .mold,.btn,.pill{border:1px solid CanvasText}
+}
